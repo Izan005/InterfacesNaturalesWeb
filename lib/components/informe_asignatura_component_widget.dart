@@ -1,0 +1,168 @@
+import '/flutter_flow/flutter_flow_theme.dart';
+import '/flutter_flow/flutter_flow_util.dart';
+import '/flutter_flow/flutter_flow_widgets.dart';
+import '/index.dart';
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'informe_asignatura_component_model.dart';
+export 'informe_asignatura_component_model.dart';
+
+/// Genera un componente que sea una card que contenga el nombre de una
+/// asignatura y 2 botones: Uno para acceder a una gráfica y otro para generar
+/// un pdf
+class InformeAsignaturaComponentWidget extends StatefulWidget {
+  const InformeAsignaturaComponentWidget({
+    super.key,
+    required this.asignatura,
+  });
+
+  final dynamic asignatura;
+
+  @override
+  State<InformeAsignaturaComponentWidget> createState() =>
+      _InformeAsignaturaComponentWidgetState();
+}
+
+class _InformeAsignaturaComponentWidgetState
+    extends State<InformeAsignaturaComponentWidget> {
+  late InformeAsignaturaComponentModel _model;
+
+  @override
+  void setState(VoidCallback callback) {
+    super.setState(callback);
+    _model.onUpdate();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _model = createModel(context, () => InformeAsignaturaComponentModel());
+  }
+
+  @override
+  void dispose() {
+    _model.maybeDispose();
+
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      height: 130.0,
+      decoration: BoxDecoration(
+        color: Colors.transparent,
+      ),
+      child: Padding(
+        padding: EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 16.0, 0.0),
+        child: Container(
+          decoration: BoxDecoration(
+            color: FlutterFlowTheme.of(context).secondaryBackground,
+            boxShadow: [
+              BoxShadow(
+                blurRadius: 4.0,
+                color: Color(0x33000000),
+                offset: Offset(
+                  0.0,
+                  2.0,
+                ),
+                spreadRadius: 0.0,
+              )
+            ],
+            borderRadius: BorderRadius.circular(12.0),
+          ),
+          child: Padding(
+            padding: EdgeInsetsDirectional.fromSTEB(20.0, 20.0, 20.0, 20.0),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  getJsonField(
+                    widget.asignatura,
+                    r'''$.nombre''',
+                  ).toString(),
+                  style: FlutterFlowTheme.of(context).headlineSmall.override(
+                        font: GoogleFonts.interTight(
+                          fontWeight: FlutterFlowTheme.of(context)
+                              .headlineSmall
+                              .fontWeight,
+                          fontStyle: FlutterFlowTheme.of(context)
+                              .headlineSmall
+                              .fontStyle,
+                        ),
+                        letterSpacing: 0.0,
+                        fontWeight: FlutterFlowTheme.of(context)
+                            .headlineSmall
+                            .fontWeight,
+                        fontStyle: FlutterFlowTheme.of(context)
+                            .headlineSmall
+                            .fontStyle,
+                      ),
+                ),
+                Row(
+                  mainAxisSize: MainAxisSize.max,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    FFButtonWidget(
+                      onPressed: () async {
+                        context.pushNamed(
+                          GraficaAsignaturaWidget.routeName,
+                          queryParameters: {
+                            'asignatura': serializeParam(
+                              widget.asignatura,
+                              ParamType.JSON,
+                            ),
+                          }.withoutNulls,
+                        );
+                      },
+                      text: 'Ver Gráfica',
+                      icon: Icon(
+                        Icons.bar_chart,
+                        size: 15.0,
+                      ),
+                      options: FFButtonOptions(
+                        width: 130.0,
+                        height: 44.0,
+                        padding: EdgeInsets.all(8.0),
+                        iconPadding:
+                            EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+                        iconColor: FlutterFlowTheme.of(context).info,
+                        color: FlutterFlowTheme.of(context).primary,
+                        textStyle:
+                            FlutterFlowTheme.of(context).bodyMedium.override(
+                                  font: GoogleFonts.inter(
+                                    fontWeight: FlutterFlowTheme.of(context)
+                                        .bodyMedium
+                                        .fontWeight,
+                                    fontStyle: FlutterFlowTheme.of(context)
+                                        .bodyMedium
+                                        .fontStyle,
+                                  ),
+                                  color: FlutterFlowTheme.of(context).info,
+                                  letterSpacing: 0.0,
+                                  fontWeight: FlutterFlowTheme.of(context)
+                                      .bodyMedium
+                                      .fontWeight,
+                                  fontStyle: FlutterFlowTheme.of(context)
+                                      .bodyMedium
+                                      .fontStyle,
+                                ),
+                        elevation: 0.0,
+                        borderSide: BorderSide(
+                          color: Colors.transparent,
+                          width: 1.0,
+                        ),
+                        borderRadius: BorderRadius.circular(8.0),
+                      ),
+                    ),
+                  ].divide(SizedBox(width: 12.0)),
+                ),
+              ].divide(SizedBox(height: 16.0)),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
